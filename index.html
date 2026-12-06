@@ -161,7 +161,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   <header class="top">
     <div class="ticketline">
       <span class="ref">NOQ-BUILD</span>
-      <span class="eyebrow">Shift report · November 19, 2026</span>
+      <span class="eyebrow">Shift report · December 5, 2026</span>
     </div>
     <h1>NoQis Support Desk: email, SLA timers, and an agent console in the NoQis look</h1>
     <p class="lede">Phases 0 to 3 are built: the ticket core, email in and out, and SLA timers with on-call paging.
@@ -171,6 +171,11 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       @mention teammates, merge duplicates, and mark spam, with the ticket's customer, related tickets, and origin
       health beside the conversation, in the NoQis branding, dark by default with a light mode. Every change still lands in Postgres with its timeline entry and an
       audit entry that can't be edited after the fact.</p>
+    <p class="lede">New since the last report: a collision warning is built and in review, and the next round is
+      designed and approved. When several customers on one CDN report the same problem, agents see the trend, open one
+      internal incident that gathers every affected ticket, and send one human-written update to all of them. Spam
+      floods go to their own queue, and affected customers can say "I think I'm affected" in one click when they sign
+      in.</p>
     <div class="facts" role="list">
       <div class="fact" role="listitem"><b>1,138 / 1,138</b><span>tests passing, on Postgres 17 and 18</span></div>
       <div class="fact" role="listitem"><b>60</b><span>plan tasks done</span></div>
@@ -194,6 +199,8 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <button class="tab" role="tab" id="tab-ticket" aria-controls="panel" aria-selected="false" data-screen="ticket">Ticket page</button>
       <button class="tab" role="tab" id="tab-light" aria-controls="panel" aria-selected="false" data-screen="light">Light mode</button>
       <button class="tab" role="tab" id="tab-new" aria-controls="panel" aria-selected="false" data-screen="new">New ticket</button>
+      <button class="tab" role="tab" id="tab-incident" aria-controls="panel" aria-selected="false" data-screen="incident">Incident (design)</button>
+      <button class="tab" role="tab" id="tab-portal" aria-controls="panel" aria-selected="false" data-screen="portal">Portal alert (design)</button>
     </div>
     <div class="screen" id="panel" role="tabpanel" aria-live="polite">
       <div class="frame">
@@ -267,15 +274,19 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="phase"><div class="name">Phase 1<small>Ticket core · done</small></div><div class="meter" role="img" aria-label="13 of 13 tasks"><i style="width:100%"></i></div><span class="pill done">13 / 13</span></div>
       <div class="phase"><div class="name">Phase 2<small>Email · staging test waits</small></div><div class="meter" role="img" aria-label="13 of 14 tasks"><i style="width:93%"></i></div><span class="pill done">13 / 14</span></div>
       <div class="phase"><div class="name">Phase 3<small>SLA timers · staging test waits</small></div><div class="meter" role="img" aria-label="8 of 8 tasks"><i style="width:100%"></i></div><span class="pill done">8 / 8</span></div>
-      <div class="phase here"><div class="name">Phase 4<small>Agent console · now</small></div><div class="meter" role="img" aria-label="13 of 20 tasks"><i style="width:65%"></i></div><span class="pill todo">13 / 20</span></div>
-      <div class="phase"><div class="name">Phase 5<small>Widget and portal</small></div><div class="meter" role="img" aria-label="0 of 12 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 12</span></div>
-      <div class="phase"><div class="name">Phase 6<small>Launch</small></div><div class="meter" role="img" aria-label="0 of 9 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 9</span></div>
+      <div class="phase here"><div class="name">Phase 4<small>Agent console · now</small></div><div class="meter" role="img" aria-label="13 of 26 tasks"><i style="width:50%"></i></div><span class="pill todo">13 / 26</span></div>
+      <div class="phase"><div class="name">Phase 5<small>Widget and portal</small></div><div class="meter" role="img" aria-label="0 of 13 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 13</span></div>
+      <div class="phase"><div class="name">Phase 6<small>Reporting · new</small></div><div class="meter" role="img" aria-label="0 of 10 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 10</span></div>
+      <div class="phase"><div class="name">Phase 7<small>Launch</small></div><div class="meter" role="img" aria-label="0 of 10 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 10</span></div>
     </div>
     <p class="later">Phases 2 and 3 are built and merged; their last sign-off steps run in staging, which waits on
       hosting and DNS. Phase 4 has done sessions, queues, the ticket view, the NoQis look with light mode, the ticket
       panels, CDN providers, type and category, team queues with a new Dev team, the update box, watching,
-      @mentions, phone calls, and merge and spam. The Phase 5 customer portal is designed: customers sign in on the
-      NoQis website, open common requests in one click, and see what is waiting on them and for how long.</p>
+      @mentions, phone calls, and merge and spam; the collision warning is built and in review. Six new Phase 4 tasks come
+      from the incident and history designs, so the count grew. A new Phase 6 adds reports for managers before
+      launch, which moves to Phase 7. The Phase 5 customer portal is designed: customers sign in on the NoQis
+      website, open common requests in one click, see what is waiting on them, and say "I think I'm affected" during
+      an incident.</p>
   </section>
 
   <section aria-labelledby="decisions-h">
@@ -307,6 +318,13 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="rule"><h3>Phone calls count</h3><p class="how">A logged call to the customer counts as a customer update. Its summary stays with staff; the customer sees only that NoQis called.</p><span class="where">D-04 · A-77</span></div>
       <div class="rule"><h3>Merge and spam</h3><p class="how">Duplicates merge into the older ticket by default, after the agent picks which and sees what will happen. Spam is hidden from customers and only leads and admins can undo it.</p><span class="where">A-38 · A-78</span></div>
       <div class="rule"><h3>The customer portal</h3><p class="how">One-click common requests, summary boxes that filter the list, and a "Needs your reply" list showing how long each ticket has waited on the customer.</p><span class="where">A-72 · A-79</span></div>
+      <div class="rule"><h3>Reports</h3><p class="how">A reporting phase before launch: volume, response and resolution times, SLA results, and work per agent and shift, with charts. Agents see their own numbers and team totals; leads and admins see individuals.</p><span class="where">A-80</span></div>
+      <div class="rule"><h3>Collision warning</h3><p class="how">Agents see who else has a ticket open and who is writing. A customer update is held if a teammate's reply arrived while it was being written. Built and in review.</p><span class="where">A-84</span></div>
+      <div class="rule"><h3>Tabs, notes, and history</h3><p class="how">The ticket's panels sit in six tabs, so the page stays short. Setup notes keep each customer's setup in one place, and History shows their past tickets with a repeat flag.</p><span class="where">A-85</span></div>
+      <div class="rule"><h3>Wider-issue trends</h3><p class="how">When several customers on one CDN report the same kind of problem within 8 hours, agents see a banner and the team gets a Slack message with ticket numbers only.</p><span class="where">A-87</span></div>
+      <div class="rule"><h3>Incidents and mass updates</h3><p class="how">Internal incidents gather every affected ticket. Leads send one human-written update, and later the RCA, to every affected customer on their own ticket.</p><span class="where">A-88 · A-89</span></div>
+      <div class="rule"><h3>Spam attacks and sender lists</h3><p class="how">Spam floods move to their own queue so agents aren't buried. Leads block addresses, domains, and IP ranges; blocked mail is still stored, and an allowlist always wins.</p><span class="where">A-90 · A-91</span></div>
+      <div class="rule"><h3>"I think I'm affected"</h3><p class="how">During an incident, customers who may be affected see it when they sign in and report themselves in one click. Monitoring-opened tickets are planned next.</p><span class="where">A-92 · A-93</span></div>
     </div>
   </section>
 
@@ -343,7 +361,7 @@ pnpm db:verify-audit  <span class="c"># afterward: check the audit chain</span><
   </section>
 
   <footer>Every organization, person, and ticket shown is invented sample data. Screenshots are from the running
-    console on the local database.</footer>
+    console on the local database, except the two marked as designs, which are from the approved design preview.</footer>
 </div>
 
 <script>
@@ -366,6 +384,17 @@ const shots = {
     notes: [["Linked fields", "Requesters come from the chosen organization. Categories come from the chosen type."],
             ["Note, not a reply", "The optional text is saved as an internal note, so nothing is attributed to the customer."],
             ["Affected CDN", "A technical ticket's Affected CDN fills itself in when the customer uses exactly one CDN."]] },
+  incident: { src: "screenshots/incident-design.png", url: "Design preview · agent console · incident NOQ-1170", h: 1800, alt: "An internal incident ticket with impact counts, linked customer tickets including one flagged for review, the internal update box, the customer mass update box with templates, and the customer portal settings",
+    notes: [["Design, not built yet", "An approved preview of the next round. Every name and ticket is invented."],
+            ["Trend to incident", "When several customers on one CDN report the same problem, one click opens an internal incident with their tickets attached. Unsure matches are flagged for review."],
+            ["Impact", "Customers affected, linked tickets, flagged tickets, and P1 and P2 counts, at a glance."],
+            ["One update for all", "A lead writes one update from a template and sends it to every affected customer on their own ticket, under their name. Written by a person, never AI."],
+            ["Internal updates", "Any agent posts one staff-only status note to every linked ticket, so whoever has each one knows where things stand."]] },
+  portal: { src: "screenshots/portal-alert-design.png", url: "Design preview · customer portal", h: 1000, alt: "The customer portal with a pop-up: We're investigating errors on some sites served by Fastly, with I'm not affected and I think I'm affected buttons",
+    notes: [["Design, not built yet", "An approved preview for the customer portal (Phase 5). Invented data."],
+            ["Shown on sign-in", "Customers on the affected CDN, and in the affected region when one is set, see it the moment they sign in."],
+            ["One click", "I think I'm affected opens a ticket for them and links it to the incident, so every update reaches them. Nothing to write."],
+            ["No internal details", "The headline is written for customers. They never see the incident itself or other customers."]] },
 };
 const img = document.getElementById("shot");
 const url = document.getElementById("shot-url");
