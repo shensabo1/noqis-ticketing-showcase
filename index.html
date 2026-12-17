@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoQis Support Desk Build</title>
+<title>NoQis Support Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a single reading column of "shift report" bands. Screens first, then how a change is recorded, then the roadmap. */
+/* Layout: a single reading column. The banner and story, then the screens, what it does, how changes are recorded, and the promises it keeps. */
 :root {
   --bg: #f4f6fa;
   --surface: #ffffff;
@@ -65,6 +65,7 @@ section { display: flex; flex-direction: column; gap: 20px; }
 
 /* Header */
 header.top { padding-top: 48px; display: flex; flex-direction: column; gap: 18px; }
+.banner { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .ticketline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .ref {
   font-family: var(--font-mono); font-weight: 600; font-size: 14px; color: var(--accent);
@@ -126,282 +127,208 @@ header.top { padding-top: 48px; display: flex; flex-direction: column; gap: 18px
 .rule .how { font-size: 15px; color: var(--muted); }
 .rule .where { font-family: var(--font-mono); font-size: 12px; color: var(--accent); overflow-wrap: anywhere; }
 
-/* Roadmap */
-.road { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.phase { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-.phase:last-child { border-bottom: 0; }
-@media (max-width: 600px) { .phase { grid-template-columns: 1fr auto; } .phase .meter { grid-column: 1 / -1; grid-row: 2; } }
-.phase .name { font-weight: 600; }
-.phase .name small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
-.meter { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
-.meter i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
-.pill { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pill.done { color: var(--ok); background: var(--ok-soft); }
-.pill.part { color: var(--pending); background: var(--pending-soft); }
-.pill.todo { color: var(--idle); background: transparent; border: 1px solid var(--line); }
-.phase.here { background: var(--accent-soft); }
-
-/* Run */
-.run { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-@media (max-width: 860px) { .run { grid-template-columns: 1fr; } }
-pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.7; }
-pre .c { color: var(--muted); }
-.copy { align-self: flex-start; font: 600 14px var(--font-body); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
-.checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
-.checks li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.checks input { accent-color: var(--accent); transform: translateY(2px); flex: none; }
-.checks label { cursor: pointer; }
 .later { color: var(--muted); font-size: 15px; }
 footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
-@media (prefers-reduced-motion: no-preference) { .tab, .copy { transition: background 0.15s, color 0.15s; } }
+@media (prefers-reduced-motion: no-preference) { .tab { transition: background 0.15s, color 0.15s; } }
+.tabgroup { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); align-self: center; margin-right: 6px; }
+.screen.wide { grid-template-columns: 1fr; }
+.screen.wide .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.promise { font-size: 18px; border-left: 3px solid var(--accent); padding-left: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
+    <img class="banner" src="screenshots/banner.png" width="1920" height="570" alt="NoQis Support Desk: Real engineers. Real answers. Nothing lost along the way.">
     <div class="ticketline">
-      <span class="ref">NOQ-BUILD</span>
-      <span class="eyebrow">Shift report · December 5, 2026</span>
+      <span class="ref">NOQ-SHOWCASE</span>
+      <span class="eyebrow">The support desk behind NoQis</span>
     </div>
-    <h1>NoQis Support Desk: email, SLA timers, and an agent console in the NoQis look</h1>
-    <p class="lede">Phases 0 to 3 are built: the ticket core, email in and out, and SLA timers with on-call paging.
-      Phase 4, the agent console, is nearly two thirds done. Agents work from full-width queues with live SLA countdowns,
-      filter and change tickets by type and category, move them between team queues, and write in one large update
-      box that switches between a customer update, an internal update, and a logged phone call. They watch tickets,
-      @mention teammates, merge duplicates, and mark spam, with the ticket's customer, related tickets, and origin
-      health beside the conversation, in the NoQis branding, dark by default with a light mode. Every change still lands in Postgres with its timeline entry and an
-      audit entry that can't be edited after the fact.</p>
-    <p class="lede">New since the last report: a collision warning is built and in review, and the next round is
-      designed and approved. When several customers on one CDN report the same problem, agents see the trend, open one
-      internal incident that gathers every affected ticket, and send one human-written update to all of them. Spam
-      floods go to their own queue, and affected customers can say "I think I'm affected" in one click when they sign
-      in.</p>
-    <div class="facts" role="list">
-      <div class="fact" role="listitem"><b>1,138 / 1,138</b><span>tests passing, on Postgres 17 and 18</span></div>
-      <div class="fact" role="listitem"><b>60</b><span>plan tasks done</span></div>
-      <div class="fact" role="listitem"><b>56</b><span>database migrations</span></div>
-      <div class="fact" role="listitem"><b>0</b><span>open security scan failures</span></div>
-    </div>
-    <p>Work is merged into <span class="mono">main</span> through pull requests, 59 so far, each passing GitHub Actions
-      CI on PostgreSQL 17 and 18. Before every commit the change also passes scans for leaked secrets, vulnerable
-      packages, and OWASP code rules, plus an active OWASP ZAP attack scan of the whole agent API. The riskiest
-      changes get an independent security review, and every finding is fixed with a test.</p>
+    <h1>Human help for the teams who keep websites fast and safe</h1>
+    <p class="lede">When a checkout page goes down, nobody wants to argue with a chatbot. They want a person who knows
+      their setup, answers quickly, and stays with the problem until it is fixed.</p>
+    <p class="lede">NoQis Support Desk is built around that. Customers just send an email, or open a request from the
+      portal. Behind it, engineers get one clear place to see what is urgent, who owns it, what has been tried, and
+      whether other customers are seeing the same thing.</p>
+    <p class="promise"><b>A person answers every ticket.</b> AI never writes or sends a reply to a customer.</p>
+    <p class="later">The desk is in active development. Screens marked Design are approved designs that are still being
+      built. Every customer, person, and ticket shown is invented.</p>
   </header>
 
   <section aria-labelledby="screens-h">
-    <span class="eyebrow">What an agent sees</span>
-    <h2 id="screens-h">The agent console</h2>
-    <p class="later">Screens from the running console with invented sample data. Still to come in Phase 4: agent
-      attachments, a warning when two agents work the same ticket, customer history, the admin screens, the audit
-      viewer, and the knowledge and AI-for-agents panels.</p>
-    <div class="tabs" role="tablist" aria-label="Console screens">
-      <button class="tab" role="tab" id="tab-list" aria-controls="panel" aria-selected="true" data-screen="list">Queues</button>
-      <button class="tab" role="tab" id="tab-ticket" aria-controls="panel" aria-selected="false" data-screen="ticket">Ticket page</button>
-      <button class="tab" role="tab" id="tab-light" aria-controls="panel" aria-selected="false" data-screen="light">Light mode</button>
-      <button class="tab" role="tab" id="tab-new" aria-controls="panel" aria-selected="false" data-screen="new">New ticket</button>
-      <button class="tab" role="tab" id="tab-incident" aria-controls="panel" aria-selected="false" data-screen="incident">Incident (design)</button>
-      <button class="tab" role="tab" id="tab-portal" aria-controls="panel" aria-selected="false" data-screen="portal">Portal alert (design)</button>
+    <span class="eyebrow">See it</span>
+    <h2 id="screens-h">The agent console and the customer portal</h2>
+    <div class="tabs" role="tablist" aria-label="Agent console screens">
+      <span class="tabgroup">Agent console</span>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="true" data-screen="list">Queues</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="ticket">Ticket</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="panels">Customer panels</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="incident">Incident</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="email">Customer email</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="light">Light mode</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="senders">Sender lists</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="admin">Admin</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="audit">Audit log</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Customer portal screens">
+      <span class="tabgroup">Customer portal · Design</span>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="phome">Your tickets</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="pnew">New request</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="pticket">A ticket</button>
+      <button class="tab" role="tab" aria-controls="panel" aria-selected="false" data-screen="palert">"I think I'm affected"</button>
     </div>
     <div class="screen" id="panel" role="tabpanel" aria-live="polite">
       <div class="frame">
-        <div class="bar"><i></i><i></i><i></i><span id="shot-url">127.0.0.1:5173/#/</span></div>
-        <img id="shot" alt="" width="1440" height="1000">
+        <div class="bar"><i></i><i></i><i></i><span id="shot-url">Agent console</span></div>
+        <img id="shot" alt="" width="2160" height="1448">
       </div>
       <ul class="callouts" id="callouts"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="does-h">
+    <span class="eyebrow">What it does</span>
+    <h2 id="does-h">Built for the way support really works</h2>
+    <div class="rules">
+      <div class="rule"><h3>📬 Email first</h3><p class="how">Send an email, get a ticket. Replies land in the right conversation, attachments included.</p></div>
+      <div class="rule"><h3>⏱️ Clocks you can trust</h3><p class="how">Response targets follow each customer's plan and business hours, with warnings before time runs out.</p></div>
+      <div class="rule"><h3>🚨 Urgent means urgent</h3><p class="how">Critical problems reach an on-call person, not just an inbox.</p></div>
+      <div class="rule"><h3>🔎 Spots wider issues</h3><p class="how">Similar reports from different customers are brought together before they become a flood.</p></div>
+      <div class="rule"><h3>🤝 Made for teams</h3><p class="how">Team queues, mentions, watchers, and a heads-up when a teammate is already replying.</p></div>
+      <div class="rule"><h3>🧹 Keeps noise out</h3><p class="how">Spam waves and unwanted senders are handled together, not one by one.</p></div>
+      <div class="rule"><h3>🎛️ Yours to shape</h3><p class="how">Admins change categories, statuses, targets, and teams on screen, with no new release.</p></div>
+      <div class="rule"><h3>🙋 Customers in the loop</h3><p class="how">A portal for following tickets, opening requests, and saying "I think I'm affected".</p></div>
     </div>
   </section>
 
   <section aria-labelledby="path-h">
     <span class="eyebrow">Why the record can be trusted</span>
     <h2 id="path-h">What happens when an agent saves a change</h2>
-    <p>Each save is one database transaction. If any step fails, nothing from the save is kept, including its audit
-      entry.</p>
+    <p>Each save happens all at once. If any step fails, nothing from the save is kept.</p>
     <div class="path">
-      <div class="step"><span class="n">1</span><h3>Check who</h3><p>A signed-in agent whose session passed its authenticator code. Permissions come from one registry, and refusals are audited.</p></div>
-      <div class="step tx"><span class="n">2</span><h3>Check the rules</h3><p>Allowed status moves come from the database. Stale edits are refused.</p></div>
-      <div class="step tx"><span class="n">3</span><h3>Change the ticket</h3><p>The ticket row is updated and its version number goes up.</p></div>
-      <div class="step tx"><span class="n">4</span><h3>Add to the timeline</h3><p>A <span class="mono">ticket_events</span> row, marked internal or customer-visible. The database refuses a ticket change without one.</p></div>
-      <div class="step tx last"><span class="n">5</span><h3>Write the audit entry</h3><p>Last write before commit. Locks the chain, links to the previous entry.</p></div>
-      <div class="step"><span class="n">6</span><h3>Commit</h3><p>All of it is saved together, or none of it is.</p></div>
+      <div class="step"><span class="n">1</span><h3>Check who</h3><p>A signed-in agent who passed a second sign-in step, with permission for this change.</p></div>
+      <div class="step tx"><span class="n">2</span><h3>Check the rules</h3><p>Only allowed changes go through, and an edit based on an out-of-date screen is refused.</p></div>
+      <div class="step tx"><span class="n">3</span><h3>Change the ticket</h3><p>The ticket is updated.</p></div>
+      <div class="step tx"><span class="n">4</span><h3>Add to the timeline</h3><p>The change appears on the ticket, marked as staff only or visible to the customer.</p></div>
+      <div class="step tx last"><span class="n">5</span><h3>Write the history</h3><p>A permanent entry records who did what, and when.</p></div>
+      <div class="step"><span class="n">6</span><h3>Save</h3><p>All of it is kept together, or none of it is.</p></div>
     </div>
-    <span class="txnote">Steps 2 to 5 run inside one transaction. The app logs in as the restricted <span class="mono">noqis_app</span> role and refuses to start with owner rights</span>
-
-    <h3>The audit chain</h3>
-    <p>Each entry stores a fingerprint (SHA-256 hash) of itself plus the previous entry's fingerprint. Editing or
-      deleting an old entry breaks every link after it, and the verifier reports where.</p>
+    <h3>A history that reveals tampering</h3>
+    <p>Each history entry carries a fingerprint of itself and of the entry before it. Editing or deleting an old entry
+      breaks every link after it, and a regular check reports where.</p>
     <div class="chain">
       <div class="chain-row">
-        <div class="block"><span class="h">seq 61 · NOQ-1002</span><span class="act">priority.changed</span><span class="h">prev efe9…</span><span class="h">hash d1e4…</span></div>
+        <div class="block"><span class="h">entry 1</span><span class="act">internal note added</span><span class="h">links to the entry before</span></div>
         <div class="link" aria-hidden="true"></div>
-        <div class="block"><span class="h">seq 62 · NOQ-1002</span><span class="act">assignment.changed</span><span class="h">prev d1e4…</span><span class="h">hash a513…</span></div>
+        <div class="block"><span class="h">entry 2</span><span class="act">incident update sent</span><span class="h">links to entry 1</span></div>
         <div class="link" aria-hidden="true"></div>
-        <div class="block"><span class="h">seq 63 · NOQ-1004</span><span class="act">status.changed</span><span class="h">prev a513…</span><span class="h">hash c33c…</span></div>
+        <div class="block"><span class="h">entry 3</span><span class="act">on-call engineer paged</span><span class="h">links to entry 2</span></div>
         <div class="link" aria-hidden="true"></div>
-        <div class="block"><span class="h">seq 64 · NOQ-1004</span><span class="act">note.added</span><span class="h">prev c33c…</span><span class="h">hash afe7…</span></div>
+        <div class="block"><span class="h">entry 4</span><span class="act">customer update sent</span><span class="h">links to entry 3</span></div>
       </div>
     </div>
-    <p class="later">The four most recent entries in the local database, with hashes shortened to their first four characters. Each “prev” matches the “hash” before it. <span class="mono">pnpm db:verify-audit</span> checks the whole chain, and CI runs it on every pull request.</p>
   </section>
 
-  <section aria-labelledby="rules-h">
-    <span class="eyebrow">Promises in the code</span>
-    <h2 id="rules-h">Rules the system enforces</h2>
+  <section aria-labelledby="trust-h">
+    <span class="eyebrow">Built on trust</span>
+    <h2 id="trust-h">Promises the system keeps</h2>
     <div class="rules">
-      <div class="rule"><h3>Audit data can't be changed</h3><p class="how">Database triggers reject UPDATE, DELETE, and TRUNCATE on the audit log and the timeline, even for the database owner and on each monthly partition.</p><span class="where">0002_audit_log.sql · 0005_tickets.sql</span></div>
-      <div class="rule"><h3>Internal notes stay internal</h3><p class="how">Notes are marked internal on the timeline and look different in the console. An agent's reason for a status change is internal too. Audit entries store message IDs, never message text.</p><span class="where">tickets.test.ts</span></div>
-      <div class="rule"><h3>Closed means closed</h3><p class="how">A closed ticket can't be edited or receive messages. The API refuses, and so does a database trigger.</p><span class="where">reject_closed_ticket_update()</span></div>
-      <div class="rule"><h3>Options are data</h3><p class="how">Statuses, allowed moves, priorities, and categories load from <span class="mono">config/seed/</span>. Re-seeding never overwrites an admin's edit.</p><span class="where">db/seed.ts</span></div>
-      <div class="rule"><h3>Someone owns active work</h3><p class="how">A ticket can't leave New without an assignee. The first public reply assigns the ticket to whoever sent it.</p><span class="where">TICKET_LIFECYCLE.md "Assignment"</span></div>
-      <div class="rule"><h3>The dev shortcut can't ship</h3><p class="how">The agent switcher exists only when <span class="mono">NODE_ENV=development</span>, and only on this machine's own address. In production the route returns 404 and the header is ignored.</p><span class="where">api.test.ts · foundation.test.ts</span></div>
-      <div class="rule"><h3>The app can't use owner rights</h3><p class="how">The server logs in as a restricted role that can't disable the audit triggers, and refuses to start if it is given the database owner's login.</p><span class="where">assertApplicationRole() · api.test.ts</span></div>
-      <div class="rule"><h3>Customers stay separate</h3><p class="how">Every customer read is scoped to the caller's company, and Postgres row-level security repeats the rule. A cross-tenant test suite proves it, and anything a customer can't see answers "not found".</p><span class="where">tenancy-*.test.ts</span></div>
-      <div class="rule"><h3>Notes never reach customers</h3><p class="how">The customer view is built from an allowlist. A test plants secret markers in every internal place and proves none of them appear, including on merged and follow-up tickets.</p><span class="where">tenancy-note-leak.test.ts</span></div>
-      <div class="rule"><h3>Every change has its record</h3><p class="how">A ticket change can't commit without its timeline entry from the same transaction, and the database checks it at commit time.</p><span class="where">0022 · ticket-timeline.test.ts</span></div>
-      <div class="rule"><h3>Humans answer customers</h3><p class="how">AI never writes or sends replies. The only automatic email is a plainly labeled receipt; any AI help is for agents only and is never sent.</p><span class="where">CLAUDE.md rule 1</span></div>
-      <div class="rule"><h3>Logs help, without leaking</h3><p class="how">Logs keep user names, emails, IP addresses, and correlation IDs for troubleshooting. Passwords, tokens, and customer message text are removed.</p><span class="where">logger.ts · foundation.test.ts</span></div>
-      <div class="rule"><h3>Inbound email is never lost</h3><p class="how">The raw email is stored before the provider is told it arrived, and processing it twice changes nothing. Failed mail waits in a queue an admin can replay.</p><span class="where">inbound-processing.test.ts</span></div>
-      <div class="rule"><h3>SLA math can be trusted</h3><p class="how">Timer calculations take an injected clock and calendar and never read the system time, so business hours, holidays, and daylight-saving changes are tested exactly.</p><span class="where">sla-timer.test.ts · lint rule</span></div>
-      <div class="rule"><h3>Panels stay within one customer</h3><p class="how">Other open and related tickets come only from the ticket's own company. Triage tickets show just the sender, and viewing another team's tickets is audited.</p><span class="where">ticket-panels.test.ts</span></div>
+      <div class="rule"><h3>Humans answer customers</h3><p class="how">AI never writes or sends replies. The only automatic email is a plainly labeled receipt.</p></div>
+      <div class="rule"><h3>Customers stay separate</h3><p class="how">Each customer sees only their own organization's tickets, and automated tests check it.</p></div>
+      <div class="rule"><h3>Private notes stay private</h3><p class="how">Internal notes and incidents are kept out of everything a customer can see.</p></div>
+      <div class="rule"><h3>Every change leaves a trace</h3><p class="how">Who did what, and when, goes into a history that can't be edited after the fact.</p></div>
+      <div class="rule"><h3>Nothing is lost</h3><p class="how">Every email is stored before it is processed, including mail from blocked senders.</p></div>
+      <div class="rule"><h3>One update goes once</h3><p class="how">An update sent to many customers can't be sent twice by accident.</p></div>
+      <div class="rule"><h3>Files are checked</h3><p class="how">Attachments are scanned for viruses before they can be sent.</p></div>
+      <div class="rule"><h3>Strong sign-in for staff</h3><p class="how">Every agent needs a second step to sign in.</p></div>
+      <div class="rule"><h3>Clocks are exact</h3><p class="how">Response timers respect business hours, holidays, and daylight saving changes, and are tested to the minute.</p></div>
+      <div class="rule"><h3>Checked on every change</h3><p class="how">Automated tests and security scans run on every change to the code.</p></div>
     </div>
   </section>
 
-  <section aria-labelledby="road-h">
-    <span class="eyebrow">Where this sits in the plan</span>
-    <h2 id="road-h">Roadmap progress</h2>
-    <div class="road">
-      <div class="phase"><div class="name">Phase 0<small>Foundations</small></div><div class="meter" role="img" aria-label="9 of 9 tasks"><i style="width:100%"></i></div><span class="pill done">9 / 9</span></div>
-      <div class="phase"><div class="name">Test slice<small>Browser version</small></div><div class="meter" role="img" aria-label="4 of 4 tasks"><i style="width:100%"></i></div><span class="pill done">4 / 4</span></div>
-      <div class="phase"><div class="name">Phase 1<small>Ticket core · done</small></div><div class="meter" role="img" aria-label="13 of 13 tasks"><i style="width:100%"></i></div><span class="pill done">13 / 13</span></div>
-      <div class="phase"><div class="name">Phase 2<small>Email · staging test waits</small></div><div class="meter" role="img" aria-label="13 of 14 tasks"><i style="width:93%"></i></div><span class="pill done">13 / 14</span></div>
-      <div class="phase"><div class="name">Phase 3<small>SLA timers · staging test waits</small></div><div class="meter" role="img" aria-label="8 of 8 tasks"><i style="width:100%"></i></div><span class="pill done">8 / 8</span></div>
-      <div class="phase here"><div class="name">Phase 4<small>Agent console · now</small></div><div class="meter" role="img" aria-label="13 of 26 tasks"><i style="width:50%"></i></div><span class="pill todo">13 / 26</span></div>
-      <div class="phase"><div class="name">Phase 5<small>Widget and portal</small></div><div class="meter" role="img" aria-label="0 of 13 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 13</span></div>
-      <div class="phase"><div class="name">Phase 6<small>Reporting · new</small></div><div class="meter" role="img" aria-label="0 of 10 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 10</span></div>
-      <div class="phase"><div class="name">Phase 7<small>Launch</small></div><div class="meter" role="img" aria-label="0 of 10 tasks"><i style="width:0%"></i></div><span class="pill todo">0 / 10</span></div>
-    </div>
-    <p class="later">Phases 2 and 3 are built and merged; their last sign-off steps run in staging, which waits on
-      hosting and DNS. Phase 4 has done sessions, queues, the ticket view, the NoQis look with light mode, the ticket
-      panels, CDN providers, type and category, team queues with a new Dev team, the update box, watching,
-      @mentions, phone calls, and merge and spam; the collision warning is built and in review. Six new Phase 4 tasks come
-      from the incident and history designs, so the count grew. A new Phase 6 adds reports for managers before
-      launch, which moves to Phase 7. The Phase 5 customer portal is designed: customers sign in on the NoQis
-      website, open common requests in one click, see what is waiting on them, and say "I think I'm affected" during
-      an incident.</p>
+  <section aria-labelledby="bring-h">
+    <span class="eyebrow">Bring it to your company</span>
+    <h2 id="bring-h">Your brand, your own install</h2>
+    <p>NoQis Support Desk was built for NoQis, its first edition, and designed so it can be rebranded: your name, logo,
+      colors, email templates, and terms, on your own separate install.</p>
+    <p>Interested? <a href="https://www.linkedin.com/in/shen-sabo/" rel="noopener">Get in touch on LinkedIn</a>.</p>
   </section>
 
-  <section aria-labelledby="decisions-h">
-    <span class="eyebrow">Settled so far</span>
-    <h2 id="decisions-h">Decisions made</h2>
-    <p>These start as sensible defaults and the team's own answers, and can be changed later.</p>
-    <div class="rules">
-      <div class="rule"><h3>Customer updates</h3><p class="how">P1: every 10 minutes, or kept updated by phone. P2: every 2 hours. P3: every 4 hours. P4: every 8 hours, in business hours. The site's first-response promises stand.</p><span class="where">D-04</span></div>
-      <div class="rule"><h3>P1 at night</h3><p class="how">PagerDuty pages the on-call rotation. Agents set P1, and a "site down" email from a Professional customer pages someone to check.</p><span class="where">D-05</span></div>
-      <div class="rule"><h3>Receipts</h3><p class="how">One plainly labeled automated receipt with a <span class="mono">NOQ-1234</span> reference. Every real reply still comes from a named person.</p><span class="where">D-06</span></div>
-      <div class="rule"><h3>Three queues</h3><p class="how">Edge Ninjas for support, Billing for the billing department, and Escalations for tickets that need senior attention. Invoices stay in the CRM.</p><span class="where">D-08 · A-17</span></div>
-      <div class="rule"><h3>Compliance</h3><p class="how">Strong controls now, a legal review before launch, and no card data stored. Customers are warned not to send card numbers, health data, or keys.</p><span class="where">D-07</span></div>
-      <div class="rule"><h3>Customer portal</h3><p class="how">Customers sign in from the website's support login and see open and past tickets: status, priority (Low to Critical), whether it is pending an agent or customer update, and the conversation. They can open tickets and reply.</p><span class="where">D-11 · A-18</span></div>
-      <div class="rule"><h3>One update box</h3><p class="how">One large box with a toggle: a Customer update goes to the customer, an Internal update only staff see. An @mention pings that teammate by email and Slack, without the update's text.</p><span class="where">A-19 · A-74 · A-76</span></div>
-      <div class="rule"><h3>Unknown senders</h3><p class="how">Email from an unrecognized address goes to a triage queue for a person to sort, with no automatic reply.</p><span class="where">D-09</span></div>
-      <div class="rule"><h3>Branding and hosting</h3><p class="how">NoQis branding only on customer email. Data stays in a US region, encrypted. The database is Supabase; the application host is still being chosen.</p><span class="where">D-10 · D-02</span></div>
-      <div class="rule"><h3>Your Edge Ninja</h3><p class="how">An opened ticket tells the customer "Your Edge Ninja is Maya", first name only, or "billing specialist" for billing. Staff see the whole team's workload by person.</p><span class="where">A-39</span></div>
-      <div class="rule"><h3>People on a ticket</h3><p class="how">The requester or a customer admin adds colleagues, who join at once from the company's own domain; other addresses wait for an agent's approval. Staff follow tickets with a Watch button.</p><span class="where">D-16 · A-29</span></div>
-      <div class="rule"><h3>Replies and closing</h3><p class="how">A customer reply moves a waiting or resolved ticket back to open; a reply after closing opens a linked follow-up. Customers can close their own tickets, with an optional note.</p><span class="where">A-40 · A-41</span></div>
-      <div class="rule"><h3>Mail from someone new</h3><p class="how">Email from someone not on a ticket is never held or attached: it opens a new ticket, linked to the one it mentioned so the agent sees the context.</p><span class="where">D-17</span></div>
-      <div class="rule"><h3>AI for agents only</h3><p class="how">An assistant may suggest troubleshooting steps and explain issues to newer agents, in a panel marked as AI. It never writes to customers.</p><span class="where">A-36</span></div>
-      <div class="rule"><h3>The NoQis look</h3><p class="how">The console uses the website's branding, dark by default, with a light mode toggle. Any change to how a screen or email looks is shown as a preview and approved first.</p><span class="where">D-15</span></div>
-      <div class="rule"><h3>Ticket panels</h3><p class="how">Beside each ticket: the customer and their other open tickets, related tickets from the same company, and origin health, which shows labeled samples until monitoring is connected.</p><span class="where">A-34 · A-35 · A-69</span></div>
-      <div class="rule"><h3>CDN providers</h3><p class="how">Fastly, Akamai, and Cloudflare are a list admins manage. Each customer's CDNs are recorded, and a technical ticket's Affected CDN fills itself in when there is only one.</p><span class="where">A-35 · A-69</span></div>
-      <div class="rule"><h3>Billing stays separate</h3><p class="how">Invoices, accounts, and customer records stay in the billing and CRM system. The desk holds no billing data and does not connect to it for now.</p><span class="where">A-68</span></div>
-      <div class="rule"><h3>Website sign-in</h3><p class="how">Customers sign in on the NoQis website's portal and reach support from there. The desk builds no customer login of its own; agents keep their own sign-in.</p><span class="where">D-14 · A-70</span></div>
-      <div class="rule"><h3>Type and category</h3><p class="how">Agents filter, search, and change tickets by type and category. A new type always gets a category from its own list. The console now uses the full screen width.</p><span class="where">A-70 · A-71</span></div>
-      <div class="rule"><h3>Any team's queue</h3><p class="how">Any agent assigns or unassigns a ticket and moves it to Escalations or Billing; only leads and admins move it to Dev. Leads hear of the important changes.</p><span class="where">A-70 · A-73</span></div>
-      <div class="rule"><h3>Phone calls count</h3><p class="how">A logged call to the customer counts as a customer update. Its summary stays with staff; the customer sees only that NoQis called.</p><span class="where">D-04 · A-77</span></div>
-      <div class="rule"><h3>Merge and spam</h3><p class="how">Duplicates merge into the older ticket by default, after the agent picks which and sees what will happen. Spam is hidden from customers and only leads and admins can undo it.</p><span class="where">A-38 · A-78</span></div>
-      <div class="rule"><h3>The customer portal</h3><p class="how">One-click common requests, summary boxes that filter the list, and a "Needs your reply" list showing how long each ticket has waited on the customer.</p><span class="where">A-72 · A-79</span></div>
-      <div class="rule"><h3>Reports</h3><p class="how">A reporting phase before launch: volume, response and resolution times, SLA results, and work per agent and shift, with charts. Agents see their own numbers and team totals; leads and admins see individuals.</p><span class="where">A-80</span></div>
-      <div class="rule"><h3>Collision warning</h3><p class="how">Agents see who else has a ticket open and who is writing. A customer update is held if a teammate's reply arrived while it was being written. Built and in review.</p><span class="where">A-84</span></div>
-      <div class="rule"><h3>Tabs, notes, and history</h3><p class="how">The ticket's panels sit in six tabs, so the page stays short. Setup notes keep each customer's setup in one place, and History shows their past tickets with a repeat flag.</p><span class="where">A-85</span></div>
-      <div class="rule"><h3>Wider-issue trends</h3><p class="how">When several customers on one CDN report the same kind of problem within 8 hours, agents see a banner and the team gets a Slack message with ticket numbers only.</p><span class="where">A-87</span></div>
-      <div class="rule"><h3>Incidents and mass updates</h3><p class="how">Internal incidents gather every affected ticket. Leads send one human-written update, and later the RCA, to every affected customer on their own ticket.</p><span class="where">A-88 · A-89</span></div>
-      <div class="rule"><h3>Spam attacks and sender lists</h3><p class="how">Spam floods move to their own queue so agents aren't buried. Leads block addresses, domains, and IP ranges; blocked mail is still stored, and an allowlist always wins.</p><span class="where">A-90 · A-91</span></div>
-      <div class="rule"><h3>"I think I'm affected"</h3><p class="how">During an incident, customers who may be affected see it when they sign in and report themselves in one click. Monitoring-opened tickets are planned next.</p><span class="where">A-92 · A-93</span></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="run-h">
-    <span class="eyebrow">Try it yourself</span>
-    <h2 id="run-h">Run it and walk through it</h2>
-    <div class="run">
-      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-        <pre id="cmds"><span class="c"># in a new Terminal window</span>
-cd ~/noqis-ticketing-system
-fnm use               <span class="c"># Node 26</span>
-docker compose up -d  <span class="c"># Postgres + Mailpit</span>
-pnpm install
-pnpm db:setup         <span class="c"># migrate, app login, seed, sample data</span>
-pnpm dev              <span class="c"># open http://127.0.0.1:5173</span>
-pnpm db:verify-audit  <span class="c"># afterward: check the audit chain</span></pre>
-        <button class="copy" type="button" id="copy">Copy commands</button>
-      </div>
-      <ul class="checks">
-        <li><input type="checkbox" id="c1"><label for="c1">Sign in with an invite link and an authenticator app, or switch agents with the purple DEV control.</label></li>
-        <li><input type="checkbox" id="c2"><label for="c2">Click through the queues on the left: Mine, Unassigned, Due soon, Breached, and Triage.</label></li>
-        <li><input type="checkbox" id="c3"><label for="c3">Filter by Type and Category, then save it as a filter. It appears under Saved filters.</label></li>
-        <li><input type="checkbox" id="c4"><label for="c4">Click a row for the side pane, then open the full ticket.</label></li>
-        <li><input type="checkbox" id="c5"><label for="c5">On a ticket, read the Customer, Related tickets, and Origin health panels. Fold one away and reload.</label></li>
-        <li><input type="checkbox" id="c6"><label for="c6">Switch to Light mode in the top bar, then back to dark.</label></li>
-        <li><input type="checkbox" id="c7"><label for="c7">Open a triage ticket. Only the sender shows, nothing from other customers.</label></li>
-        <li><input type="checkbox" id="c8"><label for="c8">Run <span class="mono">pnpm db:verify-audit</span>. Every change you made is in the verified chain.</label></li>
-      </ul>
-    </div>
-    <p class="later">Built but not yet on screen: tags and the customer actions, which the rest of Phase 4 and the
-      Phase 5 portal will show. Email, SLA timers, and paging are built and switch on with
-      configuration once hosting, DNS, and the PagerDuty and Slack accounts are in place. Not built yet: the website
-      widget and the customer portal.</p>
-  </section>
-
-  <footer>Every organization, person, and ticket shown is invented sample data. Screenshots are from the running
-    console on the local database, except the two marked as designs, which are from the approved design preview.</footer>
+  <footer>Every organization, person, and ticket shown is invented sample data. Agent console screens are from the
+    running app; screens marked Design are from an approved design. Built with TypeScript, React, Fastify, and
+    PostgreSQL.</footer>
 </div>
 
 <script>
 const shots = {
-  list: { src: "screenshots/ticket-list.png", url: "127.0.0.1:5173/#/queue/all", h: 1000, alt: "The All tickets queue in the dark NoQis look, with queue buttons on the left, filters, people chips, and a list with status, priority, SLA, and assignee",
-    notes: [["Queues", "All tickets, Mine, Unassigned, Due soon, Breached, and Triage at the left edge, plus each agent's saved filters."],
-            ["Type and category", "Filter by type and category; the category list narrows to the chosen type. Search finds category names too."],
-            ["Workload", "Chips show open tickets per person, unassigned first. Click one to filter the list."],
-            ["SLA at a glance", "Each row shows when its next SLA target is due, or that it breached. Click a row for a side pane of the latest updates."]] },
-  ticket: { src: "screenshots/ticket-page.png", url: "127.0.0.1:5173/#/tickets/NOQ-1003", h: 1800, alt: "A ticket page with the conversation, the update box with Customer update, Internal update, and Phone call, the Watch and Merge buttons, and on the right the Ticket, SLA, People, and Customer panels",
-    notes: [["Conversation", "Customer messages, public replies, and internal notes, which are dashed and marked so they're never mistaken for replies."],
-            ["Type and category", "Pickers in the Ticket card. A new type asks for a matching category before it saves."],
-            ["Customer panel", "The contact, whether their email is verified, the company's plan, SLA policy, and CDNs, and their other open tickets."],
-            ["Related tickets", "Similar tickets from the same company only, found by plain text search, never AI."],
-            ["Origin health", "Clearly labeled sample results until NoQis monitoring is connected. The desk never contacts customer servers."]] },
-  light: { src: "screenshots/light-mode.png", url: "127.0.0.1:5173/#/queue/all", h: 1000, alt: "The same queue in light mode: the NoQis branding on a white background",
-    notes: [["One click", "The Light mode button in the top bar switches every screen, and the browser remembers the choice."],
+  list: { src: "screenshots/ticket-list.png", url: "Agent console · All tickets", w: 2160, h: 1448, alt: "The ticket queue, with a banner pointing out that four customers report a similar problem",
+    notes: [["The whole day in one view", "Every open ticket with its owner, priority, and time left to respond."],
+            ["Wider issues", "When several customers report the same kind of problem, a banner names them and one click creates an incident."],
+            ["Queues and filters", "A queue for each team, saved filters, and a count on everything."],
+            ["Close in bulk", "Tick several tickets and close them together, with an optional note to customers."]] },
+  ticket: { src: "screenshots/ticket-page.png", url: "Agent console · Ticket", w: 2160, h: 1524, alt: "A critical ticket with the conversation, an internal note, response timers, and the reply box",
+    notes: [["Side by side", "The conversation, the team's private notes, and the clock sit together."],
+            ["Notes look different", "Staff-only notes look nothing like customer replies, so they are hard to mix up."],
+            ["One update box", "A customer update, an internal note, or a record of a phone call, with files attached."],
+            ["Delivery you can see", "Every update shows whether the customer's email arrived."]] },
+  panels: { src: "screenshots/customer-panels.png", url: "Agent console · Beside every ticket", w: 3856, h: 1200, wide: true, alt: "Five panels beside a ticket: Customer, Setup notes, History, Related tickets, and Origin health",
+    notes: [["Customer", "Who they are, their plan, their CDNs, and their other open tickets."],
+            ["Setup notes", "One shared page per company, so customers don't explain their setup twice."],
+            ["History", "Past tickets by person or by company."],
+            ["Related tickets", "Similar tickets from the same company, found by words, not AI."],
+            ["Origin health", "How the customer's site is responding from around the world."]] },
+  incident: { src: "screenshots/incident.png", url: "Agent console · Incident", w: 2160, h: 1292, alt: "An incident showing customers affected and the customer tickets linked to it",
+    notes: [["One click", "Turn a pattern into an incident; related tickets are linked automatically."],
+            ["A person checks", "Unsure matches are flagged for someone to confirm or remove."],
+            ["Impact at a glance", "Customers affected, linked tickets, and how many are urgent."],
+            ["One response", "One update, written by a person, reaches everyone affected, each on their own private ticket."],
+            ["Serious incidents", "Reach the on-call engineer and can alert the whole company."]] },
+  email: { src: "screenshots/email.png", url: "Customer email", w: 1140, h: 1304, alt: "A branded email reply from a named engineer, with the ticket's status, priority, and handler, and the earlier message in the ticket",
+    notes: [["From a named engineer", "Every update arrives from the person who wrote it, in the NoQis design."],
+            ["Just reply", "Replying to the email goes straight into the ticket."],
+            ["Where it stands", "Status, priority, and who is handling it, in plain words."],
+            ["The promise", "\"Every reply comes from a named NoQis engineer. We never use AI to answer you.\""]] },
+  light: { src: "screenshots/light-mode.png", url: "Agent console · Light mode", w: 2160, h: 1341, alt: "The ticket queue in light mode",
+    notes: [["One click", "Dark by default, with a light mode one click away."],
             ["Same brand", "The NoQis colors and fonts on white, for anyone who finds dark screens hard on the eyes."]] },
-  new: { src: "screenshots/new-ticket.png", url: "127.0.0.1:5173/#/new", h: 700, alt: "New ticket form with organization, requester, type, category, priority, assignee, subject, and note",
-    notes: [["Linked fields", "Requesters come from the chosen organization. Categories come from the chosen type."],
-            ["Note, not a reply", "The optional text is saved as an internal note, so nothing is attributed to the customer."],
-            ["Affected CDN", "A technical ticket's Affected CDN fills itself in when the customer uses exactly one CDN."]] },
-  incident: { src: "screenshots/incident-design.png", url: "Design preview · agent console · incident NOQ-1170", h: 1800, alt: "An internal incident ticket with impact counts, linked customer tickets including one flagged for review, the internal update box, the customer mass update box with templates, and the customer portal settings",
-    notes: [["Design, not built yet", "An approved preview of the next round. Every name and ticket is invented."],
-            ["Trend to incident", "When several customers on one CDN report the same problem, one click opens an internal incident with their tickets attached. Unsure matches are flagged for review."],
-            ["Impact", "Customers affected, linked tickets, flagged tickets, and P1 and P2 counts, at a glance."],
-            ["One update for all", "A lead writes one update from a template and sends it to every affected customer on their own ticket, under their name. Written by a person, never AI."],
-            ["Internal updates", "Any agent posts one staff-only status note to every linked ticket, so whoever has each one knows where things stand."]] },
-  portal: { src: "screenshots/portal-alert-design.png", url: "Design preview · customer portal", h: 1000, alt: "The customer portal with a pop-up: We're investigating errors on some sites served by Fastly, with I'm not affected and I think I'm affected buttons",
-    notes: [["Design, not built yet", "An approved preview for the customer portal (Phase 5). Invented data."],
-            ["Shown on sign-in", "Customers on the affected CDN, and in the affected region when one is set, see it the moment they sign in."],
-            ["One click", "I think I'm affected opens a ticket for them and links it to the incident, so every update reaches them. Nothing to write."],
-            ["No internal details", "The headline is written for customers. They never see the incident itself or other customers."]] },
+  senders: { src: "screenshots/sender-lists.png", url: "Agent console · Sender lists", w: 2880, h: 1410, alt: "Sender lists with blocked domains and IP ranges, and blocked mail kept for review",
+    notes: [["Spam waves", "Gathered up and handled together, not one by one."],
+            ["Block or allow", "Team leads block unwanted senders by address, domain, or network, and allow trusted ones."],
+            ["Nothing is lost", "Blocked mail is kept for review and can be released into a ticket."]] },
+  admin: { src: "screenshots/admin-statuses.png", url: "Agent console · Admin", w: 2880, h: 3534, alt: "Admin settings for statuses and which status can follow which",
+    notes: [["On screen", "Statuses, categories, response targets, business hours, teams, and email routing, with no new release."],
+            ["Allowed moves", "Choose which status can follow which, and who may make each move."],
+            ["Recorded", "Every settings change goes into the history."]] },
+  audit: { src: "screenshots/audit-log.png", url: "Agent console · Audit log", w: 2880, h: 1890, alt: "The audit log with filters and export",
+    notes: [["Readable", "Who did what, and when, in plain words."],
+            ["Search and export", "Filter by date, person, kind of change, customer, or ticket, and export it."],
+            ["Tamper check", "Shows when the history last passed its tamper check."]] },
+  phome: { src: "screenshots/portal-home.png", url: "Customer portal · Design", w: 2880, h: 2974, alt: "The customer portal: summary boxes, tickets that need a reply, the ticket list, and common requests",
+    notes: [["Design", "An approved design that is being built."],
+            ["At a glance", "What is open, what is waiting on the customer, and for how long."],
+            ["Common requests", "One click to start the requests customers make most."],
+            ["For the whole team", "A customer admin sees every ticket in their company."]] },
+  pnew: { src: "screenshots/portal-new-request.png", url: "Customer portal · Design", w: 2880, h: 2000, alt: "The New request form with urgency, affected domain, CDN, and attachments",
+    notes: [["Design", "An approved design that is being built."],
+            ["Short and useful", "Asks for what helps an engineer answer fast."],
+            ["How urgent", "Customers choose the urgency in plain words."]] },
+  pticket: { src: "screenshots/portal-ticket.png", url: "Customer portal · Design", w: 2880, h: 1780, alt: "A customer's ticket with their Edge Ninja, the conversation, and a reply box",
+    notes: [["Design", "An approved design that is being built."],
+            ["A named engineer", "Each ticket says who is looking after it."],
+            ["Plain history", "What happened and when, in customer words, with a reply box and Close ticket."]] },
+  palert: { src: "screenshots/portal-alert.png", url: "Customer portal · Design", w: 2880, h: 1800, alt: "A pop-up in the portal: We're investigating errors on some sites served by Fastly, with I think I'm affected",
+    notes: [["Design", "An approved design that is being built."],
+            ["Told right away", "During a wider problem, customers who may be affected see it as soon as they sign in."],
+            ["One click", "\"I think I'm affected\" opens a ticket for them and keeps them updated. Nothing to write."]] },
 };
 const img = document.getElementById("shot");
 const url = document.getElementById("shot-url");
+const panel = document.getElementById("panel");
 const callouts = document.getElementById("callouts");
 function show(key) {
   const s = shots[key];
-  img.src = s.src; img.alt = s.alt; img.height = s.h; url.textContent = s.url;
+  img.src = s.src; img.alt = s.alt; img.width = s.w; img.height = s.h; url.textContent = s.url;
+  panel.classList.toggle("wide", Boolean(s.wide));
   callouts.replaceChildren(...s.notes.map(([t, d]) => {
     const li = document.createElement("li");
     const b = document.createElement("b"); b.textContent = t;
@@ -412,17 +339,6 @@ function show(key) {
 }
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => show(t.dataset.screen)));
 show("list");
-
-document.getElementById("copy").addEventListener("click", async (e) => {
-  const text = document.getElementById("cmds").innerText.split("\n").map((l) => l.replace(/\s+#.*$/, "")).filter((l) => l && !l.startsWith("#")).join("\n");
-  try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; }
-  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("cmds")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); e.target.textContent = "Selected. Press Cmd+C"; }
-});
-
-document.querySelectorAll(".checks input").forEach((box) => {
-  try { box.checked = localStorage.getItem("noqis-check-" + box.id) === "1"; } catch {}
-  box.addEventListener("change", () => { try { localStorage.setItem("noqis-check-" + box.id, box.checked ? "1" : "0"); } catch {} });
-});
 </script>
 </body>
 </html>
