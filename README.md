@@ -10,7 +10,8 @@
   <a href="#the-agent-console">Agent console</a> ·
   <a href="#the-customer-portal">Customer portal</a> ·
   <a href="#what-it-does">What it does</a> ·
-  <a href="#built-on-trust">Built on trust</a>
+  <a href="#built-on-trust">Built on trust</a> ·
+  <a href="#bring-it-to-your-company">Bring it to your company</a>
 </p>
 
 ---
@@ -141,5 +142,12 @@ and keeps them updated.
 - **Files are checked.** Attachments are scanned for viruses before they can be sent.
 - **Strong sign-in for staff.** Every agent needs a second step to sign in.
 - **Checked on every change.** Automated tests and security scans run on every change.
+
+## Bring it to your company
+
+NoQis Support Desk was built for NoQis, its first edition, and designed so it can be rebranded: your name, logo,
+colors, email templates, and terms, on your own separate install.
+
+Interested? [Get in touch on LinkedIn](https://www.linkedin.com/in/shen-sabo/).
 
 **Built with** TypeScript, React, Fastify, and PostgreSQL.
