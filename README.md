@@ -32,7 +32,7 @@ customer, person, and ticket shown is invented. For an interactive tour, open [`
 
 ### The whole day in one view
 
-<img src="screenshots/ticket-list.png" alt="The ticket queue, with a banner pointing out that four customers report a similar problem" width="100%">
+<img src="screenshots/ticket-list.png" alt="The ticket queue, with a banner pointing out that several customers report a similar problem" width="100%">
 
 Every open ticket with its owner, priority, and time left to respond. Queues for each team, saved filters, and a count
 on everything. When several customers report the same kind of problem, the desk spots the pattern and says so. And
@@ -115,7 +115,7 @@ for how long. Common requests are one click away, and a customer admin sees the 
   </tr>
 </table>
 
-<img src="screenshots/portal-alert.png" alt="A pop-up in the portal: We're investigating errors on some sites served by Fastly, with I think I'm affected" width="100%">
+<img src="screenshots/portal-alert.png" alt="A pop-up in the portal: We're investigating errors on some sites served by CDN A, with I think I'm affected" width="100%">
 
 During a wider problem, customers who may be affected see it as soon as they sign in. One click opens a ticket for them
 and keeps them updated.
@@ -148,6 +148,6 @@ and keeps them updated.
 NoQis Support Desk was built for NoQis, its first edition, and designed so it can be rebranded: your name, logo,
 colors, email templates, and terms, on your own separate install.
 
-Interested? [Get in touch on LinkedIn](https://www.linkedin.com/in/shen-sabo/).
+Interested, or want something built for your own team? [Let me know on LinkedIn](https://www.linkedin.com/in/shen-sabo/).
 
 **Built with** TypeScript, React, Fastify, and PostgreSQL.
